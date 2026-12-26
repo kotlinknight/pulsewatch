@@ -1,0 +1,16 @@
+.git
+.gitignore
+.gitattributes
+.editorconfig
+.gradle
+**/build
+**/node_modules
+**/dist
+.idea
+.vscode
+*.iml
+*.log
+*.md
+deploy/postgres
+deploy/.env
+kubeconfig*
