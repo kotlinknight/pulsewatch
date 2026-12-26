@@ -37,6 +37,41 @@ something goes down, fires Discord/Slack/Webhook alerts, and serves a public sta
 └── .github/workflows/   # (Phase 6) CI/CD pipelines
 ```
 
+## Local development
+
+**Prerequisites:** JDK 25, Docker Desktop. (Gradle is provided by the wrapper.)
+
+```powershell
+# 1. Start infrastructure (Postgres with auth_db/monitor_db/incident_db, RabbitMQ, Nginx gateway)
+docker compose -f deploy/docker-compose.yml up -d
+
+# 2. Run a service against the compose Postgres (one terminal per service)
+./gradlew :services:auth-service:bootRun
+./gradlew :services:monitor-service:bootRun
+./gradlew :services:incident-service:bootRun
+
+#    ...or run a service standalone with a throwaway Testcontainers Postgres
+./gradlew :services:auth-service:bootTestRun
+
+# 3. Build + test everything (tests use Testcontainers, so Docker must be running)
+./gradlew build
+```
+
+| URL                                              | What                         |
+|--------------------------------------------------|------------------------------|
+| http://localhost:8080/gateway/health             | Gateway health               |
+| http://localhost:8081/actuator/health/readiness  | auth-service readiness       |
+| http://localhost:8082/actuator/health/readiness  | monitor-service readiness    |
+| http://localhost:8083/actuator/health/readiness  | incident-service readiness   |
+| http://localhost:15672                           | RabbitMQ UI (`pulsewatch` / `pulsewatch`) |
+
+Each service exposes `/actuator/health/liveness`, `/actuator/health/readiness`, `/actuator/info`
+and `/actuator/prometheus`. Local credentials can be overridden by copying `deploy/.env.example`
+to `deploy/.env`.
+
+> The Postgres init script only runs on an empty volume. To recreate the databases:
+> `docker compose -f deploy/docker-compose.yml down -v`
+
 ## Tech stack
 
 Java 25 · Spring Boot 4.2 · Gradle (Kotlin DSL) · PostgreSQL 17 · Flyway · RabbitMQ · Nginx ·
