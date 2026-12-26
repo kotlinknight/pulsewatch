@@ -4,3 +4,4 @@ rootProject.name = "pulsewatch"
 // Services are registered here as they are added to the monorepo.
 include("services:auth-service")
 include("services:monitor-service")
+include("services:incident-service")
