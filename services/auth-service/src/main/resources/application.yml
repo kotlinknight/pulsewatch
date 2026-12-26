@@ -48,3 +48,12 @@ info:
   app:
     name: auth-service
     description: "PulseWatch auth-service: users, workspaces, RBAC and JWT issuing."
+
+pulsewatch:
+  jwt:
+    issuer: ${JWT_ISSUER:pulsewatch-auth}
+    key-id: ${JWT_KEY_ID:pulsewatch-rsa-1}
+    access-token-ttl: ${JWT_ACCESS_TTL:15m}
+    refresh-token-ttl: ${JWT_REFRESH_TTL:14d}
+    private-key-pem: ${JWT_PRIVATE_KEY_PEM:}
+    public-key-pem: ${JWT_PUBLIC_KEY_PEM:}
