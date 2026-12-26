@@ -47,4 +47,4 @@ management:
 info:
   app:
     name: incident-service
-    description: PulseWatch incident-service: incident lifecycle, alert channels and public status page.
+    description: "PulseWatch incident-service: incident lifecycle, alert channels and public status page."

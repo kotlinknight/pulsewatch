@@ -47,4 +47,4 @@ management:
 info:
   app:
     name: auth-service
-    description: PulseWatch auth-service: users, workspaces, RBAC and JWT issuing.
+    description: "PulseWatch auth-service: users, workspaces, RBAC and JWT issuing."

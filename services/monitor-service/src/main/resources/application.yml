@@ -47,4 +47,4 @@ management:
 info:
   app:
     name: monitor-service
-    description: PulseWatch monitor-service: monitor CRUD, scheduled HTTP probing and uptime/latency stats.
+    description: "PulseWatch monitor-service: monitor CRUD, scheduled HTTP probing and uptime/latency stats."
