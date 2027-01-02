@@ -23,6 +23,11 @@ spring:
   flyway:
     enabled: true
     locations: classpath:db/migration
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${AUTH_JWKS_URI:http://localhost:8081/api/auth/.well-known/jwks.json}
 
 management:
   endpoints:
@@ -48,3 +53,7 @@ info:
   app:
     name: monitor-service
     description: "PulseWatch monitor-service: monitor CRUD, scheduled HTTP probing and uptime/latency stats."
+
+pulsewatch:
+  jwt:
+    expected-issuer: ${JWT_ISSUER:pulsewatch-auth}
